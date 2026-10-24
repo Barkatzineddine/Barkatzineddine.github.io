@@ -434,15 +434,15 @@
         </div>
       </article>
       <article class="pcard">
-        <a class="thumb" href="https://barkatzineddine.github.io/demo-configurateur/" target="_blank" rel="noopener" aria-label="Tester la démo : Atelier Lisière, configurateur 3D de bibliothèque sur mesure (nouvel onglet)">
-          <img src="img/demo-configurateur.webp" alt="Configurateur Atelier Lisière : bibliothèque en chêne en 3D, curseurs de dimensions et nuancier de matières" loading="lazy" width="960" height="600"><span class="kind web">Démo en ligne · 3D</span>
+        <a class="thumb" href="https://barkatzineddine.github.io/demo-visite-3d/" target="_blank" rel="noopener" aria-label="Tester la démo : Verlaine Immobilier, visite 3D d'un appartement (nouvel onglet)">
+          <img src="img/demo-visite-3d.webp" alt="Annonce Verlaine Immobilier : maquette 3D de l'appartement aux murs coupés, petit plan et panneau de finitions" loading="lazy" width="960" height="600"><span class="kind web">Démo en ligne · 3D</span>
         </a>
         <div class="pbody">
-          <h3>Atelier Lisière, configurateur 3D sur mesure</h3>
-          <p>Le client règle les dimensions, la matière et les options d'une bibliothèque et la voit en 3D, avec le prix en direct. Derrière l'image, de la vraie menuiserie : règles de fabrication expliquées, fiche de débit et plan de découpe optimisé sur panneaux standard, demande de devis avec récapitulatif PDF.</p>
-          <ul class="proof"><li><b>3D</b> générée depuis les cotes, sans fichier modèle</li><li><b>Plan</b> de découpe optimisé, fil du bois respecté</li><li><b>70</b> tests unitaires, 24 scénarios navigateur</li><li><b>98–100</b> aux 4 scores Lighthouse, mesurés en ligne</li></ul>
-          <div class="tagset"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">React Three Fiber</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">GitHub Actions</span><span class="tag">CSP stricte</span></div>
-          <div class="actions"><a class="abtn main" href="https://barkatzineddine.github.io/demo-configurateur/" target="_blank" rel="noopener">Tester la démo ↗</a><button class="abtn" type="button" data-open="demo-configurateur" data-path="~/projects/demo-configurateur">Détails</button><a class="abtn" href="https://github.com/Barkatzineddine/demo-configurateur" target="_blank" rel="noopener">Code ↗</a></div>
+          <h3>Verlaine Immobilier, visite 3D d'appartement</h3>
+          <p>Un T3 à vendre à Lyon, à visiter en 3D : maquette aux murs coupés, entrée dans chaque pièce, promenade à la première personne et points d'intérêt. Sols, murs, cuisine, ameublement et lumière (matin, coucher de soleil, nuit) changent en direct ; plan avec surfaces loi Carrez, lien de partage et fiche PDF.</p>
+          <ul class="proof"><li><b>100 %</b> généré en code : bâti, mobilier, textures PBR</li><li><b>4</b> ambiances, ombres douces, occlusion ambiante</li><li><b>29</b> tests unitaires, 24 scénarios navigateur</li><li><b>98–100</b> aux 4 scores Lighthouse, mesurés en ligne</li></ul>
+          <div class="tagset"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">WebGL</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">GitHub Actions</span><span class="tag">CSP stricte</span></div>
+          <div class="actions"><a class="abtn main" href="https://barkatzineddine.github.io/demo-visite-3d/" target="_blank" rel="noopener">Tester la démo ↗</a><button class="abtn" type="button" data-open="demo-visite-3d" data-path="~/projects/demo-visite-3d">Détails</button><a class="abtn" href="https://github.com/Barkatzineddine/demo-visite-3d" target="_blank" rel="noopener">Code ↗</a></div>
         </div>
       </article>
       <article class="pcard">
@@ -935,22 +935,23 @@
   <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="abtn main" href="https://barkatzineddine.github.io/demo-barbier/" target="_blank" rel="noopener">Tester la démo en ligne ↗</a><a class="abtn main" href="https://github.com/Barkatzineddine/demo-barbier" target="_blank" rel="noopener">Code source sur GitHub ↗</a></div>
 </template>
 
-<template id="t-demo-configurateur">
-  <h3>Atelier Lisière, configurateur 3D de bibliothèque sur mesure</h3>
-  <p>Configurateur pour un atelier de menuiserie (fictif) à Annecy : largeur, hauteur, profondeur, colonnes, matière (chêne, noyer, frêne, contreplaqué, quatre laques), bas ouvert, portes ou tiroirs, poignées, socle, fond, éclairage LED et pose. La bibliothèque est générée en 3D à partir des cotes : on la tourne, on ouvre portes et tiroirs, on affiche les cotes, on exporte une image. Le prix suit en direct, calculé sur les panneaux réellement utilisés, la quincaillerie et la main-d'œuvre ; un lien partageable rouvre la même configuration, et la demande de devis produit un récapitulatif PDF avec la fiche de débit.</p>
-  <div class="tagset"><span class="tag">React 19</span><span class="tag">TypeScript strict</span><span class="tag">Vite</span><span class="tag">Three.js</span><span class="tag">React Three Fiber</span><span class="tag">Zustand</span><span class="tag">Zod</span><span class="tag">PDF</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">axe</span><span class="tag">Lighthouse CI</span><span class="tag">GitHub Actions</span><span class="tag">CSP stricte</span><span class="tag">Trusted Types</span></div>
-  <div class="run"><b>En ligne sur GitHub Pages</b> : chaque push passe le lint, la vérification des types, 70 tests unitaires, 24 scénarios Playwright sur ordinateur et mobile (3D rendue en logiciel, image PNG, PDF téléchargé, scans d'accessibilité axe) et Lighthouse CI avant d'être déployé.</div>
-  <img src="img/demo-configurateur-3d.webp" alt="Bibliothèque laquée vert sauge en 3D, tiroirs ouverts, poignées barre et cotes affichées" loading="lazy">
+<template id="t-demo-visite-3d">
+  <h3>Verlaine Immobilier, visite 3D d'un T3 à Lyon</h3>
+  <p>Page d'annonce d'une agence immobilière (fictive) autour d'une visite 3D : un T3 meublé de 66,8&nbsp;m² avec balcon. On survole la maquette aux murs coupés, on entre dans une pièce, on s'y promène au clavier, à la souris ou au doigt, on ouvre les points d'intérêt. Sol (parquet chêne, grès cérame, béton ciré), couleur des murs, façades et plan de travail de la cuisine, mobilier et lumière (matin, après-midi, coucher de soleil, nuit) changent en direct. Le plan donne la surface de chaque pièce et le total loi Carrez, un lien rouvre la même visite et une fiche PDF reprend la vue, les finitions et le plan.</p>
+  <div class="tagset"><span class="tag">React 19</span><span class="tag">TypeScript strict</span><span class="tag">Vite</span><span class="tag">Three.js</span><span class="tag">WebGL</span><span class="tag">Zustand</span><span class="tag">Zod</span><span class="tag">PDF</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">axe</span><span class="tag">Lighthouse CI</span><span class="tag">GitHub Actions</span><span class="tag">CSP stricte</span><span class="tag">Trusted Types</span></div>
+  <div class="run"><b>En ligne sur GitHub Pages</b> : chaque push passe le lint, la vérification des types, 29 tests unitaires, 24 scénarios Playwright sur ordinateur et mobile (3D rendue en logiciel, promenade au clavier et au toucher, PDF et image téléchargés, scans d'accessibilité axe) et Lighthouse CI avant d'être déployé.</div>
+  <img src="img/demo-visite-3d-3d.webp" alt="Séjour en 3D au coucher du soleil : carrelage, murs vert sauge, cuisine noire et plan de travail en chêne" loading="lazy">
   <ul class="facts">
-    <li><b>Règles de menuiserie</b> : une tablette ne dépasse pas 80 cm (elle fléchirait), un dessus plus long qu'un panneau est fait en deux parties raccordées sur une séparation, fixation murale et risque de basculement signalés ; chaque ajustement est expliqué.</li>
-    <li><b>Plan de découpe</b> : placement en guillotine sur panneaux de 2800 × 2070 mm avec trait de scie et recoupe, fil du bois respecté pour le placage ; plusieurs heuristiques sont essayées, la moins gourmande en panneaux l'emporte.</li>
-    <li><b>Performance</b> : premier écran pré-rendu, three.js (250 Ko) chargé après coup sur ordinateur et à la demande sur téléphone, images calculées seulement quand quelque chose change.</li>
+    <li><b>Tout est généré en code</b> : murs découpés autour des ouvertures, portes, plinthes et radiateurs, mobilier modélisé puis fusionné par matière (quelques dizaines d'appels de dessin), textures PBR (parquet à bâtons rompus, terrazzo, zellige, béton, lin) produites par un script.</li>
+    <li><b>Lumière</b> : ciel physique qui sert aussi d'environnement, soleil placé selon l'heure avec ombres douces, lumière des fenêtres, lampes le soir, occlusion ambiante, vrai miroir dans la salle d'eau ; une image n'est calculée que si quelque chose change.</li>
+    <li><b>Une seule source</b> : la même description de l'appartement donne la 3D, le plan, les surfaces loi Carrez, les murs que la promenade ne traverse pas et la fiche PDF.</li>
+    <li><b>Performance</b> : premier écran pré-rendu, 3D (environ 1 Mo) chargée au premier mouvement sur ordinateur et à la demande sur téléphone, rendu allégé sur téléphone.</li>
   </ul>
   <div class="shots2">
-    <figure><img src="img/demo-configurateur-plan.webp" alt="Plan de découpe : deux panneaux de chêne avec les pièces placées" loading="lazy"><figcaption>Fiche atelier</figcaption></figure>
-    <figure><img src="img/demo-configurateur-mobile.webp" alt="Le configurateur sur téléphone, vue de face et bouton Afficher en 3D" loading="lazy"><figcaption>Sur téléphone</figcaption></figure>
+    <figure><img src="img/demo-visite-3d-plan.webp" alt="Plan de l'appartement avec la surface de chaque pièce et le total loi Carrez de 66,82 m²" loading="lazy"><figcaption>Plan et surfaces</figcaption></figure>
+    <figure><img src="img/demo-visite-3d-mobile.webp" alt="La visite sur téléphone, dans la chambre 2, avec la barre des pièces et le petit plan" loading="lazy"><figcaption>Sur téléphone</figcaption></figure>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="abtn main" href="https://barkatzineddine.github.io/demo-configurateur/" target="_blank" rel="noopener">Tester la démo en ligne ↗</a><a class="abtn main" href="https://github.com/Barkatzineddine/demo-configurateur" target="_blank" rel="noopener">Code source sur GitHub ↗</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="abtn main" href="https://barkatzineddine.github.io/demo-visite-3d/" target="_blank" rel="noopener">Tester la démo en ligne ↗</a><a class="abtn main" href="https://github.com/Barkatzineddine/demo-visite-3d" target="_blank" rel="noopener">Code source sur GitHub ↗</a></div>
 </template>
 
 <template id="t-demo-facturation">
