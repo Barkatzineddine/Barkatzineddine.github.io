@@ -609,12 +609,12 @@
 
       <article class="pcard" data-cat="web">
         <button class="thumb" type="button" data-open="sina" data-path="~/projects/SinaLab" aria-label="Voir les détails : plateforme SinaLab">
-          <img src="img/sinalab.png" alt="Page d'accueil de SinaLab : citation sur la santé et accès professionnel, patient" loading="lazy"><span class="kind web">Web</span>
+          <img src="img/sinalab-accueil.webp" alt="Accueil du site SinaLab : bandeau bordeaux, boutons Prendre rendez-vous et Consulter mes résultats" loading="lazy"><span class="kind web">Web</span>
         </button>
         <div class="pbody">
           <h3>SinaLab, plateforme de laboratoire d'analyses</h3>
-          <p>Espaces patient et professionnel, réservations, annonces, publications et résultats d'analyses. Front React, back Express avec MongoDB. En cours de développement.</p>
-          <div class="tagset"><span class="tag">React</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Passport</span></div>
+          <p>Site public React et back-office Express pour un laboratoire : rendez-vous en ligne, résultats d'analyses protégés par rôle, tableau de bord et journal d'activité.</p>
+          <div class="tagset"><span class="tag">React</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Contrôle d'accès</span></div>
           <div class="actions"><button class="abtn main" type="button" data-open="sina" data-path="~/projects/SinaLab">Détails</button><a class="abtn" href="https://github.com/Barkatzineddine/SinaLabInfo" target="_blank" rel="noopener">Front ↗</a><a class="abtn" href="https://github.com/Barkatzineddine/SinaLab" target="_blank" rel="noopener">Back ↗</a></div>
         </div>
       </article>
@@ -1023,10 +1023,32 @@
 
 <template id="t-sina">
   <h3>SinaLab, plateforme de laboratoire d'analyses</h3>
-  <p>Plateforme web pour un laboratoire : espaces patient et professionnel, réservations, annonces, publications, retours des utilisateurs et consultation des résultats d'analyses. Le front est une application React (SinaLabInfo) et le back un serveur Express avec vues EJS, MongoDB et authentification Passport. Projet en cours de développement.</p>
-  <div class="tagset"><span class="tag">React</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Passport</span><span class="tag">EJS</span><span class="tag">D3</span></div>
-  <div class="run"><b>Interface lancée en local</b> (version compilée du front React). Le back-end (MongoDB) n'est pas démarré : seule la page d'accueil est montrée.</div>
-  <img src="img/sinalab.png" alt="Page d'accueil de SinaLab : citation, entrées Professionnel, Patient et Nous connaître">
+  <p>Plateforme complète pour un laboratoire d'analyses médicales (fictif). Les patients utilisent un site public en React : catalogue des analyses, prise de rendez-vous, actualités et candidatures. L'équipe travaille dans un back-office Express : comptes des médecins et des patients, envoi des résultats, messagerie, suivi des demandes et statistiques. Projet étudiant repris et entièrement modernisé en 2026.</p>
+  <div class="tagset"><span class="tag">React 19</span><span class="tag">Vite</span><span class="tag">Express 5</span><span class="tag">MongoDB</span><span class="tag">Passport</span><span class="tag">EJS</span><span class="tag">D3</span><span class="tag">Joi</span><span class="tag">Helmet / CSP</span><span class="tag">node:test</span></div>
+  <div class="run"><b>Testé de bout en bout en local</b> : une demande de rendez-vous envoyée depuis le site public arrive dans le back-office, où l'administrateur la confirme. 55 tests automatisés vérifient notamment que chaque rôle ne voit que ses propres données.</div>
+  <img src="img/sinalab-accueil.webp" alt="Accueil du site public : bandeau bordeaux, boutons Prendre rendez-vous et Consulter mes résultats, cartes d'accès rapide" loading="lazy">
+  <div class="shots2">
+    <figure><img src="img/sinalab-tableau-de-bord.webp" alt="Tableau de bord administrateur : nombre de patients, médecins, réservations à traiter, avis non lus, et dernières réservations" loading="lazy"><figcaption>Back-office : tableau de bord de l'administrateur</figcaption></figure>
+    <figure><img src="img/sinalab-reservations.webp" alt="Liste des réservations avec filtres par statut, recherche et actions Confirmer ou Marquer traitée" loading="lazy"><figcaption>Suivi des demandes de rendez-vous</figcaption></figure>
+    <figure><img src="img/sinalab-catalogue.webp" alt="Catalogue des analyses avec recherche, filtre par spécialité et délais de rendu" loading="lazy"><figcaption>Site public : catalogue des analyses</figcaption></figure>
+    <figure><img src="img/sinalab-statistiques.webp" alt="Graphique D3 de la répartition des patients par âge et sexe, avec import d'un fichier CSV" loading="lazy"><figcaption>Statistiques en D3, sans eval</figcaption></figure>
+  </div>
+
+  <h4>Sécurité</h4>
+  <ul class="facts">
+    <li><b>Contrôle d'accès par rôle</b> : un patient ne voit que ses résultats, un médecin seulement ses patients, et la messagerie est limitée aux personnes liées. Chaque route avec un identifiant est vérifiée.</li>
+    <li><b>Protections web</b> : vérification de l'origine contre le CSRF, en-têtes Helmet avec une politique CSP stricte (aucun script en ligne, plus d'exception eval), cookies httpOnly et SameSite, limitation des tentatives de connexion.</li>
+    <li><b>Fichiers envoyés</b> : noms aléatoires, liste d'extensions autorisées et taille limitée.</li>
+    <li><b>Journal d'activité</b> : connexions réussies et échouées, créations et suppressions de comptes, envois de résultats, conservés 180 jours.</li>
+    <li><b>Pas de secret par défaut</b> : le compte administrateur est créé depuis les variables d'environnement, et les données de démonstration sont fictives.</li>
+  </ul>
+
+  <h4>Modernisation</h4>
+  <ul class="facts">
+    <li>Passage à Express 5, Mongoose 9 et Node 22, et migration du front de Create React App vers Vite et React 19.</li>
+    <li>Serveur découpé en modules par domaine, validation des formulaires avec Joi, messages en français et migrations des anciennes données au démarrage.</li>
+    <li>Interfaces refaites, adaptées au mobile et accessibles au clavier, avec des images compressées en WebP et des pages chargées à la demande.</li>
+  </ul>
   <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="abtn main" href="https://github.com/Barkatzineddine/SinaLabInfo" target="_blank" rel="noopener">Front sur GitHub ↗</a><a class="abtn main" href="https://github.com/Barkatzineddine/SinaLab" target="_blank" rel="noopener">Back sur GitHub ↗</a></div>
 </template>
 
